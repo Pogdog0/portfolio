@@ -142,7 +142,9 @@ export default function Portfolio({ content }: { content: SiteContent }) {
   const visibleProjects = useMemo(() => activeFilter === "All work" ? projects : projects.filter((project) => project.category === activeFilter), [activeFilter, projects]);
 
   function closeSupportWidget() {
+    const widgetButton = document.getElementById("bmc-wbtn");
     const widgetFrame = document.getElementById("bmc-iframe");
+    if (supportWidgetInitialized && widgetButton instanceof HTMLElement) widgetButton.click();
     if (widgetFrame instanceof HTMLElement) widgetFrame.style.setProperty("display", "none", "important");
     delete document.body.dataset.bmcWidgetOpen;
     setSupportWidgetOpen(false);
@@ -155,11 +157,13 @@ export default function Portfolio({ content }: { content: SiteContent }) {
     }
     const widgetFrame = document.getElementById("bmc-iframe");
     const widgetButton = document.getElementById("bmc-wbtn");
-    if (supportWidgetInitialized && widgetFrame instanceof HTMLElement) {
-      widgetFrame.style.removeProperty("display");
-    } else if (widgetButton instanceof HTMLElement) {
+    if (widgetButton instanceof HTMLElement) {
       widgetButton.click();
       setSupportWidgetInitialized(true);
+      const openedFrame = document.getElementById("bmc-iframe");
+      if (openedFrame instanceof HTMLElement) openedFrame.style.removeProperty("display");
+    } else if (widgetFrame instanceof HTMLElement) {
+      widgetFrame.style.removeProperty("display");
     } else {
       window.open(buyMeACoffeeUrl, "_blank", "noopener,noreferrer");
       return;
@@ -172,14 +176,16 @@ export default function Portfolio({ content }: { content: SiteContent }) {
     if (!supportWidgetOpen) return;
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
+      const widgetButton = document.getElementById("bmc-wbtn");
       const widgetFrame = document.getElementById("bmc-iframe");
+      if (supportWidgetInitialized && widgetButton instanceof HTMLElement) widgetButton.click();
       if (widgetFrame instanceof HTMLElement) widgetFrame.style.setProperty("display", "none", "important");
       delete document.body.dataset.bmcWidgetOpen;
       setSupportWidgetOpen(false);
     };
     window.addEventListener("keydown", closeOnEscape);
     return () => window.removeEventListener("keydown", closeOnEscape);
-  }, [supportWidgetOpen]);
+  }, [supportWidgetOpen, supportWidgetInitialized]);
 
   function trackPointer(event: React.PointerEvent<HTMLElement>) {
     if (reducedMotion) return;
