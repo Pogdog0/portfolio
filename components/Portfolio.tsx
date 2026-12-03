@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { createPortal } from "react-dom";
 import type { PortfolioProject, SiteContent } from "@/lib/content";
 
 type Project = PortfolioProject;
@@ -99,6 +100,7 @@ export default function Portfolio({ content }: { content: SiteContent }) {
   const [progress, setProgress] = useState(0);
   const [activeFilter, setActiveFilter] = useState("All work");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [supportWidgetOpen, setSupportWidgetOpen] = useState(false);
   const [testimonialIndex, setTestimonialIndex] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(() => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const projects = useMemo(() => content.projects.filter((project) => project.status === "Published").sort((a, b) => a.order - b.order), [content.projects]);
@@ -138,14 +140,38 @@ export default function Portfolio({ content }: { content: SiteContent }) {
 
   const visibleProjects = useMemo(() => activeFilter === "All work" ? projects : projects.filter((project) => project.category === activeFilter), [activeFilter, projects]);
 
+  function closeSupportWidget() {
+    const widgetButton = document.getElementById("bmc-wbtn");
+    if (widgetButton instanceof HTMLElement) widgetButton.click();
+    delete document.body.dataset.bmcWidgetOpen;
+    setSupportWidgetOpen(false);
+  }
+
   function openSupportWidget() {
     const widgetButton = document.getElementById("bmc-wbtn");
     if (widgetButton instanceof HTMLElement) {
       widgetButton.click();
+      const nextOpen = !supportWidgetOpen;
+      if (nextOpen) document.body.dataset.bmcWidgetOpen = "true";
+      else delete document.body.dataset.bmcWidgetOpen;
+      setSupportWidgetOpen(nextOpen);
       return;
     }
     window.open(buyMeACoffeeUrl, "_blank", "noopener,noreferrer");
   }
+
+  useEffect(() => {
+    if (!supportWidgetOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      const widgetButton = document.getElementById("bmc-wbtn");
+      if (widgetButton instanceof HTMLElement) widgetButton.click();
+      delete document.body.dataset.bmcWidgetOpen;
+      setSupportWidgetOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [supportWidgetOpen]);
 
   function trackPointer(event: React.PointerEvent<HTMLElement>) {
     if (reducedMotion) return;
@@ -154,7 +180,8 @@ export default function Portfolio({ content }: { content: SiteContent }) {
     event.currentTarget.style.setProperty("--pointer-y", `${event.clientY - rect.top}px`);
   }
 
-  return <main className="site-shell" onPointerMove={trackPointer}>
+  return <>
+    <main className="site-shell" onPointerMove={trackPointer}>
     <div className={`loading-screen ${loading ? "is-visible" : "is-hidden"}`} aria-hidden={!loading}><div className="loading-top"><span>P / SYSTEMS ENGINEER</span><span>PORTFOLIO 2025—26</span></div><div className="loading-center"><div className="monogram">P</div><p>Loading the work that ships.</p></div><div className="loading-bottom"><span>INITIALIZING EXPERIENCE</span><div className="loading-progress"><span style={{ width: `${progress}%` }} /></div><span>{String(progress).padStart(3, "0")}%</span></div></div>
     <div className="ambient ambient-one" /><div className="ambient ambient-two" /><div className="noise" />
     <header className="top-nav"><a className="brand" href="#top" aria-label="Pogdog home"><span className="brand-mark">P</span><span>Pogdog / <em>ROBLOX SYSTEMS</em></span></a><nav className="desktop-nav" aria-label="Primary navigation"><a href="#work">Selected work</a><a href="#approach">Approach</a><a href="#contact">Contact</a><button className="support-nav-link" type="button" onClick={openSupportWidget} aria-label="Support Pogdog with Buy Me a Coffee"><CoffeeCup /><span>Support</span></button></nav><a className="nav-cta" href="#contact">{content.settings.availability} <span className="status-dot" /></a></header>
@@ -212,5 +239,13 @@ export default function Portfolio({ content }: { content: SiteContent }) {
     <footer className="site-footer"><div className="footer-brand"><span className="brand-mark">P</span><span>Pogdog / ROBLOX SYSTEMS</span></div><p>Production debugging · gameplay systems · live-game maintenance</p><div><a href="#top">Back to top ↑</a><span>© 2026</span></div></footer>
 
     {selectedProject && <div className="modal-backdrop" role="presentation" onClick={() => setSelectedProject(null)}><article className="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title" onClick={(event) => event.stopPropagation()}><button className="modal-close" onClick={() => setSelectedProject(null)} aria-label="Close case study">×</button><div className="modal-image" style={{ backgroundImage: `linear-gradient(180deg, rgba(8,10,10,.12), rgba(8,10,10,.85)), url(${selectedProject.image})` }}><span>{selectedProject.eyebrow}</span><strong>{selectedProject.title}</strong></div><div className="modal-content"><p className="kicker">{selectedProject.category}{selectedProject.period ? ` / ${selectedProject.period}` : ""}</p><h2 id="project-modal-title">{selectedProject.title}</h2><p>{selectedProject.description}</p><div className="modal-facts">{selectedProject.role && <div><span>Role</span><strong>{selectedProject.role}</strong></div>}<div><span>Result</span><strong>{selectedProject.result}</strong></div></div><div className="tag-row">{selectedProject.tags.map((tag) => <span className="tag" key={tag}>{tag}</span>)}</div>{selectedProject.videoUrl && <a className="button button-quiet" href={selectedProject.videoUrl} target="_blank" rel="noreferrer">Watch reel <Arrow /></a>}{selectedProject.caseStudy.intro && <Link className="button button-solid" href={`/work/${selectedProject.slug}`}>Open case note <Arrow /></Link>}</div></article></div>}
-  </main>;
+    </main>
+    {supportWidgetOpen && typeof document !== "undefined" && createPortal(
+      <>
+        <button className="bmc-popup-backdrop" type="button" onClick={closeSupportWidget} aria-hidden="true" tabIndex={-1} />
+        <button className="bmc-popup-close" type="button" onClick={closeSupportWidget} aria-label="Close Buy Me a Coffee support popup">×</button>
+      </>,
+      document.body
+    )}
+  </>;
 }
