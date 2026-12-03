@@ -124,7 +124,7 @@ export default function Portfolio({ content }: { content: SiteContent }) {
   return <main className="site-shell" onPointerMove={trackPointer}>
     <div className={`loading-screen ${loading ? "is-visible" : "is-hidden"}`} aria-hidden={!loading}><div className="loading-top"><span>P / SYSTEMS ENGINEER</span><span>PORTFOLIO 2025—26</span></div><div className="loading-center"><div className="monogram">P</div><p>Loading the work that ships.</p></div><div className="loading-bottom"><span>INITIALIZING EXPERIENCE</span><div className="loading-progress"><span style={{ width: `${progress}%` }} /></div><span>{String(progress).padStart(3, "0")}%</span></div></div>
     <div className="ambient ambient-one" /><div className="ambient ambient-two" /><div className="noise" />
-    <header className="top-nav"><a className="brand" href="#top" aria-label="Pogdog home"><span className="brand-mark">P</span><span>Pogdog / <em>ROBLOX SYSTEMS</em></span></a><nav className="desktop-nav" aria-label="Primary navigation"><a href="#work">Selected work</a><a href="#approach">Approach</a><a href="#contact">Contact</a><a href="#support">Support</a></nav><a className="nav-cta" href="#contact">{content.settings.availability} <span className="status-dot" /></a></header>
+    <header className="top-nav"><a className="brand" href="#top" aria-label="Pogdog home"><span className="brand-mark">P</span><span>Pogdog / <em>ROBLOX SYSTEMS</em></span></a><nav className="desktop-nav" aria-label="Primary navigation"><a href="#work">Selected work</a><a href="#approach">Approach</a><a href="#contact">Contact</a><a className="support-nav-link" href="#support"><CoffeeCup /><span>Support</span></a></nav><a className="nav-cta" href="#contact">{content.settings.availability} <span className="status-dot" /></a></header>
     {content.settings.announcement && <div className="site-announcement" role="status">{content.settings.announcement}</div>}
     <div className="side-rail side-rail-left"><span>Pogdog / LUAU / SYSTEMS</span><span className="rail-line" /><span>IST / UTC+05:30</span></div><div className="side-rail side-rail-right"><span>SCROLL TO EXPLORE</span><span className="scroll-line" /><span>01—07</span></div>
 
@@ -160,7 +160,6 @@ export default function Portfolio({ content }: { content: SiteContent }) {
             <a className="support-button" href={buyMeACoffeeUrl} target="_blank" rel="noreferrer">
               <CoffeeCup />
               <span>Buy me a coffee</span>
-              <span className="support-button-arrow" aria-hidden="true">↗</span>
             </a>
             <a className="support-profile-link" href={buyMeACoffeeUrl} target="_blank" rel="noreferrer">Open @pogdog on Buy Me a Coffee <span aria-hidden="true">↗</span></a>
           </div>
@@ -171,6 +170,7 @@ export default function Portfolio({ content }: { content: SiteContent }) {
             <path className="support-signal-line" d="M2 30h38l8-6 8 11 10-19 9 23 9-30 9 22 9-12 9 9 11-4 9 5 8-3 7 4h27" />
           </svg>
         </div>
+        <div className="support-scan" aria-hidden="true" />
       </div>
     </section>
 
