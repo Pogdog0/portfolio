@@ -125,7 +125,7 @@ export default function Portfolio({ content }: { content: SiteContent }) {
     script.setAttribute("data-cfasync", "false");
     script.setAttribute("data-id", "pogdog");
     script.setAttribute("data-description", "Support Pogdog's Roblox gameplay systems work");
-    script.setAttribute("data-message", "Thanks for helping fuel the next build.");
+    script.setAttribute("data-message", "");
     script.setAttribute("data-color", "#FFBD58");
     script.setAttribute("data-position", "Right");
     script.setAttribute("data-x_margin", "18");
