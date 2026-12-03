@@ -157,6 +157,7 @@ export const defaultContent: SiteContent = {
       accent: "#70d6ff",
       featured: true,
       caseStudy: {
+        gameUrl: "",
         intro: "West Indies was losing player data and hitting heavy DataStore throttling under live conditions.",
         problem: "The game had frequent throttling and data loss problems. Large player-data payloads were not reliably completing their save path.",
         investigation: "My team and I traced the write flow, retry behavior, payload pressure, and failure cases across live sessions.",

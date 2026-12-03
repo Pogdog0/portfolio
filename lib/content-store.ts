@@ -4,7 +4,7 @@ import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import postgres from "postgres";
-import { defaultContent, type Enquiry, type EnquiryStatus, type SiteContent } from "@/lib/content";
+import { defaultContent, type CaseStudyContent, type Enquiry, type EnquiryStatus, type SiteContent } from "@/lib/content";
 
 type PostgresClient = ReturnType<typeof postgres>;
 type StoreGlobal = typeof globalThis & {
@@ -174,21 +174,23 @@ function hydratedContent(data: unknown): SiteContent {
     return {
       ...structuredClone(defaultContent),
       ...parsed,
-      projects: projects.map((project) => ({
-        ...project,
-        caseStudy: {
-          gameUrl: "",
-          intro: "",
-          problem: "",
-          investigation: "",
-          solution: "",
-          result: "",
-          scope: "",
-          lead: "",
-          ...project.caseStudy,
-          gameUrl: project.caseStudy?.gameUrl ?? "",
-        },
-      })),
+      projects: projects.map((project) => {
+        // Older saved content predates gameUrl, so hydrate each field explicitly.
+        const caseStudy = project.caseStudy as Partial<CaseStudyContent> | undefined;
+        return {
+          ...project,
+          caseStudy: {
+            gameUrl: caseStudy?.gameUrl ?? "",
+            intro: caseStudy?.intro ?? "",
+            problem: caseStudy?.problem ?? "",
+            investigation: caseStudy?.investigation ?? "",
+            solution: caseStudy?.solution ?? "",
+            result: caseStudy?.result ?? "",
+            scope: caseStudy?.scope ?? "",
+            lead: caseStudy?.lead ?? "",
+          },
+        };
+      }),
       settings: { ...defaultContent.settings, ...parsed.settings },
       principle: { ...defaultContent.principle, ...parsed.principle },
     };
