@@ -40,6 +40,10 @@ function ProjectEditor({ project, media, initialTab, onClose, onSave }: { projec
     <div className="editor-tabs" role="tablist">{["Details", "Media", "Case study", "SEO"].map((item) => <button type="button" role="tab" aria-selected={tab === item} className={tab === item ? "is-active" : ""} key={item} onClick={() => setTab(item)}>{item}</button>)}</div>
     <div className="editor-fields">
       {tab === "Details" && <>
+        <div className="game-link-editor">
+          <div><strong>Link to the Roblox game</strong><p>Paste the game URL to show an "Open original game on Roblox" button on this project's case study.</p></div>
+          <label><span>Roblox game URL</span><input type="url" maxLength={500} value={draft.caseStudy.gameUrl} onChange={(event) => updateCase("gameUrl", event.target.value)} placeholder="https://www.roblox.com/games/..." /></label>
+        </div>
         <label><span>Project title</span><input required maxLength={120} value={draft.title} onChange={(event) => update("title", event.target.value)} /></label>
         <div className="editor-two"><label><span>Category</span><input required maxLength={80} value={draft.category} onChange={(event) => update("category", event.target.value)} list="project-categories" /><datalist id="project-categories"><option>Production Work</option><option>Gameplay Systems</option><option>Personal Projects</option><option>Vehicle Systems</option></datalist></label><label><span>Visibility</span><select value={draft.status} onChange={(event) => update("status", event.target.value as PortfolioProject["status"])}><option>Draft</option><option>Published</option></select></label></div>
         <label><span>Project summary</span><textarea required maxLength={800} rows={4} value={draft.description} onChange={(event) => update("description", event.target.value)} /></label>
@@ -55,8 +59,7 @@ function ProjectEditor({ project, media, initialTab, onClose, onSave }: { projec
       </>}
       {tab === "Case study" && <>
         <p className="editor-help">Fill in the intro to publish a case-study page. Leave it empty to keep the project card only.</p>
-        <label><span>Roblox game URL</span><input type="url" maxLength={500} value={draft.caseStudy.gameUrl} onChange={(event) => updateCase("gameUrl", event.target.value)} placeholder="https://www.roblox.com/games/…" /></label>
-        <p className="editor-help">When set, this appears as an “Open original game on Roblox” link on the case study page.</p>
+        <p className="editor-help">Set the Roblox game URL on the Details tab. It appears as an “Open original game on Roblox” link on this case study.</p>
         <label><span>Introduction</span><textarea rows={3} value={draft.caseStudy.intro} onChange={(event) => updateCase("intro", event.target.value)} /></label>
         <div className="editor-two"><label><span>Scope</span><input value={draft.caseStudy.scope} onChange={(event) => updateCase("scope", event.target.value)} /></label><label><span>Lead statement</span><input value={draft.caseStudy.lead} onChange={(event) => updateCase("lead", event.target.value)} /></label></div>
         {(["problem", "investigation", "solution", "result"] as const).map((field) => <label key={field}><span>{field}</span><textarea rows={3} value={draft.caseStudy[field]} onChange={(event) => updateCase(field, event.target.value)} /></label>)}

@@ -33,6 +33,14 @@ function Arrow() {
   return <span aria-hidden="true" className="arrow-mark">↗</span>;
 }
 
+function CoffeeCup() {
+  return <svg className="coffee-cup" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+    <path d="M5 9h12l-1 11H6L5 9Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+    <path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H16.8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+    <path d="M7 5c1-1 1-2 0-3m5 3c1-1 1-2 0-3m5 3c1-1 1-2 0-3M5 9h12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+  </svg>;
+}
+
 function SectionLabel({ index, children }: { index: string; children: React.ReactNode }) {
   return <div className="section-label"><span className="section-number">{index}</span><span>{children}</span><span className="section-rule" /></div>;
 }
@@ -142,7 +150,29 @@ export default function Portfolio({ content }: { content: SiteContent }) {
 
     <section className="contact-section section-pad" id="contact"><div className="contact-copy"><SectionLabel index="08">Contact</SectionLabel><h2>Have a Roblox project<br /><span>worth building?</span></h2><p>For project enquiries, share what broke, what you tried, and what a good outcome looks like.</p><div className="contact-details"><a href={`mailto:${content.settings.contactEmail}`}>{content.settings.contactEmail} <Arrow /></a><span>{content.settings.location.toUpperCase()}</span><span>{content.settings.availability} · {content.settings.responseTime}</span></div></div><ContactForm responseTime={content.settings.responseTime} /></section>
 
-    <section className="support-section section-pad" id="support"><SectionLabel index="09">Support</SectionLabel><div className="support-card"><div className="support-copy"><span className="kicker">SUPPORT THE WORK</span><h2>Enjoying the work?<br /><em>Buy me a coffee.</em></h2><p>If my Roblox systems work or this portfolio helped you, you can support what I build next.</p></div><a className="button button-solid support-button" href={buyMeACoffeeUrl} target="_blank" rel="noreferrer"><span aria-hidden="true">☕</span> Buy me a coffee <Arrow /></a></div></section>
+    <section className="support-section" id="support" aria-label="Support my work">
+      <div className="support-card">
+        <div className="support-copy">
+          <span className="support-kicker">Pogdog's coffee shop</span>
+          <h2>Buy me a<br /><em>coffee.</em></h2>
+          <p>If my Roblox work helped you, you can buy me a coffee and support what I build next.</p>
+          <div className="support-actions">
+            <a className="support-button" href={buyMeACoffeeUrl} target="_blank" rel="noreferrer">
+              <CoffeeCup />
+              <span>Buy me a coffee</span>
+              <span className="support-button-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a className="support-profile-link" href={buyMeACoffeeUrl} target="_blank" rel="noreferrer">Open @pogdog on Buy Me a Coffee <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div className="support-signal" aria-hidden="true">
+          <svg viewBox="0 0 180 48" fill="none">
+            <path className="support-signal-grid" d="M0 .5H180M0 12.5H180M0 24.5H180M0 36.5H180M18 .5V48M36 .5V48M54 .5V48M72 .5V48M90 .5V48M108 .5V48M126 .5V48M144 .5V48M162 .5V48" />
+            <path className="support-signal-line" d="M2 30h38l8-6 8 11 10-19 9 23 9-30 9 22 9-12 9 9 11-4 9 5 8-3 7 4h27" />
+          </svg>
+        </div>
+      </div>
+    </section>
 
     <footer className="site-footer"><div className="footer-brand"><span className="brand-mark">P</span><span>Pogdog / ROBLOX SYSTEMS</span></div><p>Production debugging · gameplay systems · live-game maintenance</p><div><a href="#top">Back to top ↑</a><span>© 2026</span></div></footer>
 
