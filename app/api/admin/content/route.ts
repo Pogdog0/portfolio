@@ -51,6 +51,7 @@ function normalizeProject(value: unknown, index: number): PortfolioProject {
     order: index,
     updatedAt: new Date().toISOString(),
     caseStudy: {
+      gameUrl: safeUrl(caseStudy.gameUrl ?? ""),
       intro: text(caseStudy.intro ?? "", 1200, false),
       problem: text(caseStudy.problem ?? "", 3000, false),
       investigation: text(caseStudy.investigation ?? "", 3000, false),

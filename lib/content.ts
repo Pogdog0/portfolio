@@ -1,6 +1,7 @@
 export type PublishStatus = "Published" | "Draft";
 
 export type CaseStudyContent = {
+  gameUrl: string;
   intro: string;
   problem: string;
   investigation: string;
@@ -96,8 +97,18 @@ const project = (
   featured: false,
   order,
   updatedAt: "2026-10-08T00:00:00.000Z",
-  caseStudy: { intro: "", problem: "", investigation: "", solution: "", result: "", scope: "", lead: "" },
   ...values,
+  caseStudy: {
+    gameUrl: "",
+    intro: "",
+    problem: "",
+    investigation: "",
+    solution: "",
+    result: "",
+    scope: "",
+    lead: "",
+    ...(values.caseStudy ?? {}),
+  },
 });
 
 export const defaultContent: SiteContent = {

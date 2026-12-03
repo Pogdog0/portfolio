@@ -170,9 +170,25 @@ function hydratedContent(data: unknown): SiteContent {
   try {
     const parsed = (typeof data === "string" ? JSON.parse(data) : data) as Partial<SiteContent> | null;
     if (!parsed || typeof parsed !== "object") return structuredClone(defaultContent);
+    const projects = parsed.projects ?? structuredClone(defaultContent.projects);
     return {
       ...structuredClone(defaultContent),
       ...parsed,
+      projects: projects.map((project) => ({
+        ...project,
+        caseStudy: {
+          gameUrl: "",
+          intro: "",
+          problem: "",
+          investigation: "",
+          solution: "",
+          result: "",
+          scope: "",
+          lead: "",
+          ...project.caseStudy,
+          gameUrl: project.caseStudy?.gameUrl ?? "",
+        },
+      })),
       settings: { ...defaultContent.settings, ...parsed.settings },
       principle: { ...defaultContent.principle, ...parsed.principle },
     };

@@ -11,7 +11,7 @@ const navGroups = [
   { label: "Operations", items: [["↗", "Enquiries"], ["◎", "Site settings"]] },
 ];
 
-const emptyCaseStudy = { intro: "", problem: "", investigation: "", solution: "", result: "", scope: "", lead: "" };
+const emptyCaseStudy = { gameUrl: "", intro: "", problem: "", investigation: "", solution: "", result: "", scope: "", lead: "" };
 
 function emptyProject(order: number): PortfolioProject {
   return {
@@ -55,6 +55,8 @@ function ProjectEditor({ project, media, initialTab, onClose, onSave }: { projec
       </>}
       {tab === "Case study" && <>
         <p className="editor-help">Fill in the intro to publish a case-study page. Leave it empty to keep the project card only.</p>
+        <label><span>Roblox game URL</span><input type="url" maxLength={500} value={draft.caseStudy.gameUrl} onChange={(event) => updateCase("gameUrl", event.target.value)} placeholder="https://www.roblox.com/games/…" /></label>
+        <p className="editor-help">When set, this appears as an “Open original game on Roblox” link on the case study page.</p>
         <label><span>Introduction</span><textarea rows={3} value={draft.caseStudy.intro} onChange={(event) => updateCase("intro", event.target.value)} /></label>
         <div className="editor-two"><label><span>Scope</span><input value={draft.caseStudy.scope} onChange={(event) => updateCase("scope", event.target.value)} /></label><label><span>Lead statement</span><input value={draft.caseStudy.lead} onChange={(event) => updateCase("lead", event.target.value)} /></label></div>
         {(["problem", "investigation", "solution", "result"] as const).map((field) => <label key={field}><span>{field}</span><textarea rows={3} value={draft.caseStudy[field]} onChange={(event) => updateCase(field, event.target.value)} /></label>)}

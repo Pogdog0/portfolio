@@ -7,6 +7,8 @@ import type { PortfolioProject, SiteContent } from "@/lib/content";
 
 type Project = PortfolioProject;
 
+const buyMeACoffeeUrl = "https://buymeacoffee.com/pogdog";
+
 const skillBadges = [
   { index: "01", title: "DataStore Systems", copy: "Throttling + persistence", accent: "#70d6ff" },
   { index: "02", title: "Custom Physics", copy: "Mechanics that feel right", accent: "#9fd4ff" },
@@ -114,7 +116,7 @@ export default function Portfolio({ content }: { content: SiteContent }) {
   return <main className="site-shell" onPointerMove={trackPointer}>
     <div className={`loading-screen ${loading ? "is-visible" : "is-hidden"}`} aria-hidden={!loading}><div className="loading-top"><span>P / SYSTEMS ENGINEER</span><span>PORTFOLIO 2025—26</span></div><div className="loading-center"><div className="monogram">P</div><p>Loading the work that ships.</p></div><div className="loading-bottom"><span>INITIALIZING EXPERIENCE</span><div className="loading-progress"><span style={{ width: `${progress}%` }} /></div><span>{String(progress).padStart(3, "0")}%</span></div></div>
     <div className="ambient ambient-one" /><div className="ambient ambient-two" /><div className="noise" />
-    <header className="top-nav"><a className="brand" href="#top" aria-label="Pogdog home"><span className="brand-mark">P</span><span>Pogdog / <em>ROBLOX SYSTEMS</em></span></a><nav className="desktop-nav" aria-label="Primary navigation"><a href="#work">Selected work</a><a href="#approach">Approach</a><a href="#contact">Contact</a></nav><a className="nav-cta" href="#contact">{content.settings.availability} <span className="status-dot" /></a></header>
+    <header className="top-nav"><a className="brand" href="#top" aria-label="Pogdog home"><span className="brand-mark">P</span><span>Pogdog / <em>ROBLOX SYSTEMS</em></span></a><nav className="desktop-nav" aria-label="Primary navigation"><a href="#work">Selected work</a><a href="#approach">Approach</a><a href="#contact">Contact</a><a href="#support">Support</a></nav><a className="nav-cta" href="#contact">{content.settings.availability} <span className="status-dot" /></a></header>
     {content.settings.announcement && <div className="site-announcement" role="status">{content.settings.announcement}</div>}
     <div className="side-rail side-rail-left"><span>Pogdog / LUAU / SYSTEMS</span><span className="rail-line" /><span>IST / UTC+05:30</span></div><div className="side-rail side-rail-right"><span>SCROLL TO EXPLORE</span><span className="scroll-line" /><span>01—07</span></div>
 
@@ -139,6 +141,8 @@ export default function Portfolio({ content }: { content: SiteContent }) {
     <section className="testimonials-section section-pad"><SectionLabel index="07">Good work leaves a trail</SectionLabel><div className="testimonials-layout"><div><h2>Built to be<br /><span>trusted.</span></h2><p className="section-copy">Clear questions, careful changes, and systems that are easier to continue.</p></div><div className="testimonial-stage"><article className="testimonial-card"><div className="testimonial-quote">“</div><p>{testimonials[testimonialIndex].quote}</p><div className="testimonial-person"><span className="testimonial-avatar">{testimonials[testimonialIndex].initials}</span><div><strong>{testimonials[testimonialIndex].name}</strong><small>{testimonials[testimonialIndex].role} · {testimonials[testimonialIndex].project}</small></div></div></article><div className="testimonial-controls"><span>0{testimonialIndex + 1} / 0{testimonials.length}</span><div><button onClick={() => setTestimonialIndex((current) => (current - 1 + testimonials.length) % testimonials.length)} aria-label="Previous testimonial">←</button><button onClick={() => setTestimonialIndex((current) => (current + 1) % testimonials.length)} aria-label="Next testimonial">→</button></div></div></div></div></section>
 
     <section className="contact-section section-pad" id="contact"><div className="contact-copy"><SectionLabel index="08">Contact</SectionLabel><h2>Have a Roblox project<br /><span>worth building?</span></h2><p>For project enquiries, share what broke, what you tried, and what a good outcome looks like.</p><div className="contact-details"><a href={`mailto:${content.settings.contactEmail}`}>{content.settings.contactEmail} <Arrow /></a><span>{content.settings.location.toUpperCase()}</span><span>{content.settings.availability} · {content.settings.responseTime}</span></div></div><ContactForm responseTime={content.settings.responseTime} /></section>
+
+    <section className="support-section section-pad" id="support"><SectionLabel index="09">Support</SectionLabel><div className="support-card"><div className="support-copy"><span className="kicker">SUPPORT THE WORK</span><h2>Enjoying the work?<br /><em>Buy me a coffee.</em></h2><p>If my Roblox systems work or this portfolio helped you, you can support what I build next.</p></div><a className="button button-solid support-button" href={buyMeACoffeeUrl} target="_blank" rel="noreferrer"><span aria-hidden="true">☕</span> Buy me a coffee <Arrow /></a></div></section>
 
     <footer className="site-footer"><div className="footer-brand"><span className="brand-mark">P</span><span>Pogdog / ROBLOX SYSTEMS</span></div><p>Production debugging · gameplay systems · live-game maintenance</p><div><a href="#top">Back to top ↑</a><span>© 2026</span></div></footer>
 

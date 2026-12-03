@@ -271,6 +271,15 @@ button { color: inherit; }
 .site-footer p { margin: 0; text-align: center; }
 .site-footer > div:last-child { display: flex; justify-content: end; gap: 22px; }
 
+.support-section { padding-top: 0; padding-bottom: 110px; }
+.support-card { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 48px; margin-top: 46px; padding: clamp(28px, 5vw, 60px); border: 1px solid var(--line-strong); background: radial-gradient(circle at 0 100%, rgba(85,168,255,.13), transparent 45%), #0e1211; }
+.support-copy { max-width: 680px; }
+.support-copy h2 { margin: 20px 0 16px; font-size: clamp(2.5rem, 5vw, 5.5rem); line-height: .94; font-weight: 450; letter-spacing: -.085em; }
+.support-copy h2 em { color: var(--signal); font-style: normal; }
+.support-copy p { max-width: 460px; margin: 0; color: #9ca59c; font-size: 14px; line-height: 1.7; }
+.support-button { min-width: 220px; min-height: 56px; }
+.support-button > span:first-child { font-size: 17px; }
+
 .testimonials-section { background: #0b0e0d; }
 .testimonials-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 10vw; align-items: end; margin-top: 90px; }
 .testimonials-layout h2 { margin: 0 0 28px; font-size: clamp(3.3rem, 6vw, 7.5rem); line-height: .86; font-weight: 450; letter-spacing: -.09em; }
@@ -410,6 +419,10 @@ button { color: inherit; }
   .testimonial-card { min-height: 350px; padding: 30px 24px; }
   .testimonial-card > p { margin-bottom: 40px; }
   .contact-section { padding-top: 85px; }
+  .support-section { padding-top: 0; padding-bottom: 85px; }
+  .support-card { display: block; margin-top: 38px; padding: 28px 22px; }
+  .support-copy h2 { font-size: clamp(2.8rem, 12vw, 5rem); }
+  .support-button { width: 100%; margin-top: 30px; }
   .contact-copy h2 { margin-top: 58px; }
   .contact-details { margin: 40px 0 60px; }
   .contact-form { padding: 24px 20px; }
@@ -623,6 +636,7 @@ button { color: inherit; }
 .case-hero h1 { margin: 25px 0; font-size: clamp(4rem, 9vw, 9rem); line-height: .8; font-weight: 450; letter-spacing: -.1em; }
 .case-hero p { max-width: 430px; margin: 0 0 15px 3vw; color: #9ca59c; font-size: 15px; line-height: 1.7; }
 .case-game-link { display: inline-flex; margin-left: 3vw; padding-bottom: 8px; border-bottom: 1px solid var(--line-strong); color: var(--paper); font: 9px var(--mono); letter-spacing: .1em; text-transform: uppercase; transition: color .3s ease, border-color .3s ease; }
+.case-game-link span { margin-left: 10px; }
 .case-game-link:hover, .case-game-link:focus-visible { border-color: var(--signal); color: var(--signal); outline: none; }
 .case-hero-image { position: relative; min-height: 510px; display: flex; align-items: end; padding: 25px; background-size: cover; background-position: center; border: 1px solid var(--line-strong); }
 .case-hero-image span { color: rgba(231,235,227,.7); font: 9px var(--mono); letter-spacing: .1em; }
