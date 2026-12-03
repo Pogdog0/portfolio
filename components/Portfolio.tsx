@@ -165,9 +165,11 @@ export default function Portfolio({ content }: { content: SiteContent }) {
           </div>
         </div>
         <div className="support-signal" aria-hidden="true">
-          <svg viewBox="0 0 180 48" fill="none">
-            <path className="support-signal-grid" d="M0 .5H180M0 12.5H180M0 24.5H180M0 36.5H180M18 .5V48M36 .5V48M54 .5V48M72 .5V48M90 .5V48M108 .5V48M126 .5V48M144 .5V48M162 .5V48" />
-            <path className="support-signal-line" d="M2 30h38l8-6 8 11 10-19 9 23 9-30 9 22 9-12 9 9 11-4 9 5 8-3 7 4h27" />
+          <svg viewBox="0 0 240 64" fill="none">
+            <path className="support-signal-grid" d="M0 .5H240M0 16.5H240M0 32.5H240M0 48.5H240M0 63.5H240M24 .5V64M48 .5V64M72 .5V64M96 .5V64M120 .5V64M144 .5V64M168 .5V64M192 .5V64M216 .5V64" />
+            <path className="support-signal-track" d="M2 36H44l10-4 8 6 11-17 10 29 13-40 13 46 12-19 11 11 12-7 10 5 10-3 10 4h55" />
+            <path className="support-signal-line" pathLength={100} d="M2 36H44l10-4 8 6 11-17 10 29 13-40 13 46 12-19 11 11 12-7 10 5 10-3 10 4h55" />
+            <circle className="support-signal-dot" r="2.6" fill="#fff3d8"><animateMotion dur="2.4s" repeatCount="indefinite" path="M2 36H44l10-4 8 6 11-17 10 29 13-40 13 46 12-19 11 11 12-7 10 5 10-3 10 4h55" /></circle>
           </svg>
         </div>
         <div className="support-scan" aria-hidden="true" />
