@@ -34,10 +34,16 @@ function Arrow() {
 }
 
 function CoffeeCup() {
-  return <svg className="coffee-cup" aria-hidden="true" viewBox="0 0 24 24" fill="none">
-    <path d="M5 9h12l-1 11H6L5 9Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
-    <path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H16.8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-    <path d="M7 5c1-1 1-2 0-3m5 3c1-1 1-2 0-3m5 3c1-1 1-2 0-3M5 9h12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+  return <svg className="coffee-cup" aria-hidden="true" viewBox="0 0 32 38" fill="none">
+    <path className="coffee-steam coffee-steam-one" d="M10 16c-3-3 3-4 0-7-2-2 1-3 1-5" />
+    <path className="coffee-steam coffee-steam-two" d="M16 15c3-3-2-4 1-7 2-2-1-4 1-6" />
+    <path className="coffee-steam coffee-steam-three" d="M22 16c-2-2 2-4 0-6-2-2 1-3 1-5" />
+    <g className="coffee-cup-body">
+      <path d="M6 18h18l-2.5 15H8.5L6 18Z" fill="currentColor" fillOpacity=".12" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M24 20h1.5a3.5 3.5 0 0 1 0 7H23" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M7 21h16" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M9.5 30h11" stroke="currentColor" strokeOpacity=".55" strokeWidth="1.3" strokeLinecap="round" />
+    </g>
   </svg>;
 }
 
@@ -112,7 +118,34 @@ export default function Portfolio({ content }: { content: SiteContent }) {
     return () => { window.clearInterval(timer); window.clearTimeout(close); query.removeEventListener?.("change", listener); };
   }, [reducedMotion]);
 
+  useEffect(() => {
+    if (document.querySelector('script[data-name="BMC-Widget"]')) return;
+    const script = document.createElement("script");
+    script.setAttribute("data-name", "BMC-Widget");
+    script.setAttribute("data-cfasync", "false");
+    script.setAttribute("data-id", "pogdog");
+    script.setAttribute("data-description", "Support Pogdog's Roblox gameplay systems work");
+    script.setAttribute("data-message", "Thanks for helping fuel the next build.");
+    script.setAttribute("data-color", "#FFBD58");
+    script.setAttribute("data-position", "Right");
+    script.setAttribute("data-x_margin", "18");
+    script.setAttribute("data-y_margin", "18");
+    script.src = "https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js";
+    script.async = true;
+    script.onload = () => window.dispatchEvent(new Event("DOMContentLoaded"));
+    document.head.appendChild(script);
+  }, []);
+
   const visibleProjects = useMemo(() => activeFilter === "All work" ? projects : projects.filter((project) => project.category === activeFilter), [activeFilter, projects]);
+
+  function openSupportWidget() {
+    const widgetButton = document.getElementById("bmc-wbtn");
+    if (widgetButton instanceof HTMLElement) {
+      widgetButton.click();
+      return;
+    }
+    window.open(buyMeACoffeeUrl, "_blank", "noopener,noreferrer");
+  }
 
   function trackPointer(event: React.PointerEvent<HTMLElement>) {
     if (reducedMotion) return;
@@ -124,7 +157,7 @@ export default function Portfolio({ content }: { content: SiteContent }) {
   return <main className="site-shell" onPointerMove={trackPointer}>
     <div className={`loading-screen ${loading ? "is-visible" : "is-hidden"}`} aria-hidden={!loading}><div className="loading-top"><span>P / SYSTEMS ENGINEER</span><span>PORTFOLIO 2025—26</span></div><div className="loading-center"><div className="monogram">P</div><p>Loading the work that ships.</p></div><div className="loading-bottom"><span>INITIALIZING EXPERIENCE</span><div className="loading-progress"><span style={{ width: `${progress}%` }} /></div><span>{String(progress).padStart(3, "0")}%</span></div></div>
     <div className="ambient ambient-one" /><div className="ambient ambient-two" /><div className="noise" />
-    <header className="top-nav"><a className="brand" href="#top" aria-label="Pogdog home"><span className="brand-mark">P</span><span>Pogdog / <em>ROBLOX SYSTEMS</em></span></a><nav className="desktop-nav" aria-label="Primary navigation"><a href="#work">Selected work</a><a href="#approach">Approach</a><a href="#contact">Contact</a><a className="support-nav-link" href="#support"><CoffeeCup /><span>Support</span></a></nav><a className="nav-cta" href="#contact">{content.settings.availability} <span className="status-dot" /></a></header>
+    <header className="top-nav"><a className="brand" href="#top" aria-label="Pogdog home"><span className="brand-mark">P</span><span>Pogdog / <em>ROBLOX SYSTEMS</em></span></a><nav className="desktop-nav" aria-label="Primary navigation"><a href="#work">Selected work</a><a href="#approach">Approach</a><a href="#contact">Contact</a><button className="support-nav-link" type="button" onClick={openSupportWidget} aria-label="Support Pogdog with Buy Me a Coffee"><CoffeeCup /><span>Support</span></button></nav><a className="nav-cta" href="#contact">{content.settings.availability} <span className="status-dot" /></a></header>
     {content.settings.announcement && <div className="site-announcement" role="status">{content.settings.announcement}</div>}
     <div className="side-rail side-rail-left"><span>Pogdog / LUAU / SYSTEMS</span><span className="rail-line" /><span>IST / UTC+05:30</span></div><div className="side-rail side-rail-right"><span>SCROLL TO EXPLORE</span><span className="scroll-line" /><span>01—07</span></div>
 
@@ -157,10 +190,11 @@ export default function Portfolio({ content }: { content: SiteContent }) {
           <h2>Buy me a<br /><em>coffee.</em></h2>
           <p>If my Roblox work helped you, you can buy me a coffee and support what I build next.</p>
           <div className="support-actions">
-            <a className="support-button" href={buyMeACoffeeUrl} target="_blank" rel="noreferrer">
-              <CoffeeCup />
-              <span>Buy me a coffee</span>
-            </a>
+            <button className="support-button" type="button" onClick={openSupportWidget} aria-label="Buy Pogdog a coffee and open the support form">
+              <span className="support-button-cup"><CoffeeCup /></span>
+              <span className="support-button-copy"><strong>Buy me a coffee</strong><small>Fuel the next build</small></span>
+              <span className="support-button-arrow" aria-hidden="true">↗</span>
+            </button>
             <a className="support-profile-link" href={buyMeACoffeeUrl} target="_blank" rel="noreferrer">Open @pogdog on Buy Me a Coffee <span aria-hidden="true">↗</span></a>
           </div>
         </div>
@@ -172,7 +206,6 @@ export default function Portfolio({ content }: { content: SiteContent }) {
             <circle className="support-signal-dot" r="2.6" fill="#fff3d8"><animateMotion dur="2.4s" repeatCount="indefinite" path="M2 36H44l10-4 8 6 11-17 10 29 13-40 13 46 12-19 11 11 12-7 10 5 10-3 10 4h55" /></circle>
           </svg>
         </div>
-        <div className="support-scan" aria-hidden="true" />
       </div>
     </section>
 
