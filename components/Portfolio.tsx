@@ -9,6 +9,7 @@ import type { PortfolioProject, SiteContent } from "@/lib/content";
 type Project = PortfolioProject;
 
 const buyMeACoffeeUrl = "https://buymeacoffee.com/pogdog";
+const buyMeACoffeeEmbedUrl = "https://www.buymeacoffee.com/widget/page/pogdog?description=Support%20Pogdog%20with%20coffee&color=%23FFBD58";
 
 const skillBadges = [
   { index: "01", title: "DataStore Systems", copy: "Throttling + persistence", accent: "#70d6ff" },
@@ -101,7 +102,6 @@ export default function Portfolio({ content }: { content: SiteContent }) {
   const [activeFilter, setActiveFilter] = useState("All work");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [supportWidgetOpen, setSupportWidgetOpen] = useState(false);
-  const [supportWidgetInitialized, setSupportWidgetInitialized] = useState(false);
   const [testimonialIndex, setTestimonialIndex] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(() => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const projects = useMemo(() => content.projects.filter((project) => project.status === "Published").sort((a, b) => a.order - b.order), [content.projects]);
@@ -121,71 +121,30 @@ export default function Portfolio({ content }: { content: SiteContent }) {
     return () => { window.clearInterval(timer); window.clearTimeout(close); query.removeEventListener?.("change", listener); };
   }, [reducedMotion]);
 
-  useEffect(() => {
-    if (document.querySelector('script[data-name="BMC-Widget"]')) return;
-    const script = document.createElement("script");
-    script.setAttribute("data-name", "BMC-Widget");
-    script.setAttribute("data-cfasync", "false");
-    script.setAttribute("data-id", "pogdog");
-    script.setAttribute("data-description", "Support Pogdog's Roblox gameplay systems work");
-    script.setAttribute("data-message", "");
-    script.setAttribute("data-color", "#FFBD58");
-    script.setAttribute("data-position", "Right");
-    script.setAttribute("data-x_margin", "18");
-    script.setAttribute("data-y_margin", "18");
-    script.src = "https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js";
-    script.async = true;
-    script.onload = () => window.dispatchEvent(new Event("DOMContentLoaded"));
-    document.head.appendChild(script);
-  }, []);
-
   const visibleProjects = useMemo(() => activeFilter === "All work" ? projects : projects.filter((project) => project.category === activeFilter), [activeFilter, projects]);
 
   function closeSupportWidget() {
-    const widgetButton = document.getElementById("bmc-wbtn");
-    const widgetFrame = document.getElementById("bmc-iframe");
-    if (supportWidgetInitialized && widgetButton instanceof HTMLElement) widgetButton.click();
-    if (widgetFrame instanceof HTMLElement) widgetFrame.style.setProperty("display", "none", "important");
-    delete document.body.dataset.bmcWidgetOpen;
     setSupportWidgetOpen(false);
   }
 
   function openSupportWidget() {
-    if (supportWidgetOpen) {
-      closeSupportWidget();
-      return;
-    }
-    const widgetFrame = document.getElementById("bmc-iframe");
-    const widgetButton = document.getElementById("bmc-wbtn");
-    if (widgetButton instanceof HTMLElement) {
-      widgetButton.click();
-      setSupportWidgetInitialized(true);
-      const openedFrame = document.getElementById("bmc-iframe");
-      if (openedFrame instanceof HTMLElement) openedFrame.style.removeProperty("display");
-    } else if (widgetFrame instanceof HTMLElement) {
-      widgetFrame.style.removeProperty("display");
-    } else {
-      window.open(buyMeACoffeeUrl, "_blank", "noopener,noreferrer");
-      return;
-    }
-    document.body.dataset.bmcWidgetOpen = "true";
     setSupportWidgetOpen(true);
   }
 
   useEffect(() => {
     if (!supportWidgetOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
-      const widgetButton = document.getElementById("bmc-wbtn");
-      const widgetFrame = document.getElementById("bmc-iframe");
-      if (supportWidgetInitialized && widgetButton instanceof HTMLElement) widgetButton.click();
-      if (widgetFrame instanceof HTMLElement) widgetFrame.style.setProperty("display", "none", "important");
-      delete document.body.dataset.bmcWidgetOpen;
       setSupportWidgetOpen(false);
     };
     window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
-  }, [supportWidgetOpen, supportWidgetInitialized]);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [supportWidgetOpen]);
 
   function trackPointer(event: React.PointerEvent<HTMLElement>) {
     if (reducedMotion) return;
@@ -255,10 +214,15 @@ export default function Portfolio({ content }: { content: SiteContent }) {
     {selectedProject && <div className="modal-backdrop" role="presentation" onClick={() => setSelectedProject(null)}><article className="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title" onClick={(event) => event.stopPropagation()}><button className="modal-close" onClick={() => setSelectedProject(null)} aria-label="Close case study">×</button><div className="modal-image" style={{ backgroundImage: `linear-gradient(180deg, rgba(8,10,10,.12), rgba(8,10,10,.85)), url(${selectedProject.image})` }}><span>{selectedProject.eyebrow}</span><strong>{selectedProject.title}</strong></div><div className="modal-content"><p className="kicker">{selectedProject.category}{selectedProject.period ? ` / ${selectedProject.period}` : ""}</p><h2 id="project-modal-title">{selectedProject.title}</h2><p>{selectedProject.description}</p><div className="modal-facts">{selectedProject.role && <div><span>Role</span><strong>{selectedProject.role}</strong></div>}<div><span>Result</span><strong>{selectedProject.result}</strong></div></div><div className="tag-row">{selectedProject.tags.map((tag) => <span className="tag" key={tag}>{tag}</span>)}</div>{selectedProject.videoUrl && <a className="button button-quiet" href={selectedProject.videoUrl} target="_blank" rel="noreferrer">Watch reel <Arrow /></a>}{selectedProject.caseStudy.intro && <Link className="button button-solid" href={`/work/${selectedProject.slug}`}>Open case note <Arrow /></Link>}</div></article></div>}
     </main>
     {supportWidgetOpen && typeof document !== "undefined" && createPortal(
-      <>
-        <button className="bmc-popup-backdrop" type="button" onClick={closeSupportWidget} aria-hidden="true" tabIndex={-1} />
-        <button className="bmc-popup-close" type="button" onClick={closeSupportWidget} aria-label="Close Buy Me a Coffee support popup">×</button>
-      </>,
+      <div className="bmc-popup-backdrop" onClick={closeSupportWidget}>
+        <section className="bmc-popup" role="dialog" aria-modal="true" aria-labelledby="bmc-popup-title" onClick={(event) => event.stopPropagation()}>
+          <header className="bmc-popup-header">
+            <span id="bmc-popup-title">Support @pogdog</span>
+            <button className="bmc-popup-close" type="button" onClick={closeSupportWidget} aria-label="Close Buy Me a Coffee support popup">×</button>
+          </header>
+          <iframe className="bmc-popup-frame" src={buyMeACoffeeEmbedUrl} title="Support Pogdog on Buy Me a Coffee" loading="eager" allow="payment" referrerPolicy="strict-origin-when-cross-origin" />
+        </section>
+      </div>,
       document.body
     )}
   </>;
