@@ -101,6 +101,7 @@ export default function Portfolio({ content }: { content: SiteContent }) {
   const [activeFilter, setActiveFilter] = useState("All work");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [supportWidgetOpen, setSupportWidgetOpen] = useState(false);
+  const [supportWidgetInitialized, setSupportWidgetInitialized] = useState(false);
   const [testimonialIndex, setTestimonialIndex] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(() => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const projects = useMemo(() => content.projects.filter((project) => project.status === "Published").sort((a, b) => a.order - b.order), [content.projects]);
@@ -141,31 +142,38 @@ export default function Portfolio({ content }: { content: SiteContent }) {
   const visibleProjects = useMemo(() => activeFilter === "All work" ? projects : projects.filter((project) => project.category === activeFilter), [activeFilter, projects]);
 
   function closeSupportWidget() {
-    const widgetButton = document.getElementById("bmc-wbtn");
-    if (widgetButton instanceof HTMLElement) widgetButton.click();
+    const widgetFrame = document.getElementById("bmc-iframe");
+    if (widgetFrame instanceof HTMLElement) widgetFrame.style.setProperty("display", "none", "important");
     delete document.body.dataset.bmcWidgetOpen;
     setSupportWidgetOpen(false);
   }
 
   function openSupportWidget() {
-    const widgetButton = document.getElementById("bmc-wbtn");
-    if (widgetButton instanceof HTMLElement) {
-      widgetButton.click();
-      const nextOpen = !supportWidgetOpen;
-      if (nextOpen) document.body.dataset.bmcWidgetOpen = "true";
-      else delete document.body.dataset.bmcWidgetOpen;
-      setSupportWidgetOpen(nextOpen);
+    if (supportWidgetOpen) {
+      closeSupportWidget();
       return;
     }
-    window.open(buyMeACoffeeUrl, "_blank", "noopener,noreferrer");
+    const widgetFrame = document.getElementById("bmc-iframe");
+    const widgetButton = document.getElementById("bmc-wbtn");
+    if (supportWidgetInitialized && widgetFrame instanceof HTMLElement) {
+      widgetFrame.style.removeProperty("display");
+    } else if (widgetButton instanceof HTMLElement) {
+      widgetButton.click();
+      setSupportWidgetInitialized(true);
+    } else {
+      window.open(buyMeACoffeeUrl, "_blank", "noopener,noreferrer");
+      return;
+    }
+    document.body.dataset.bmcWidgetOpen = "true";
+    setSupportWidgetOpen(true);
   }
 
   useEffect(() => {
     if (!supportWidgetOpen) return;
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
-      const widgetButton = document.getElementById("bmc-wbtn");
-      if (widgetButton instanceof HTMLElement) widgetButton.click();
+      const widgetFrame = document.getElementById("bmc-iframe");
+      if (widgetFrame instanceof HTMLElement) widgetFrame.style.setProperty("display", "none", "important");
       delete document.body.dataset.bmcWidgetOpen;
       setSupportWidgetOpen(false);
     };
