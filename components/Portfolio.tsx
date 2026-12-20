@@ -1,3 +1,4 @@
+import { Expertise } from "./portfolio/Expertise";
 import Image from "next/image";
 import type { SiteContent } from "@/lib/content";
 import { Contact } from "./portfolio/Contact";
@@ -15,7 +16,7 @@ export default function Portfolio({ content: c }: { content: SiteContent }) {
   );
   if (west && !metrics.some((m) => m.value.includes("500")))
     metrics.push({ id: "west-load", label: "Concurrent players on West Indies", value: "500", note: "" });
-  const about = Boolean(s.about || c.services.length || c.skills.length);
+  const about = Boolean(s.about || c.skills.length);
   return (
     <div className="portfolio home" id="top">
       <header>
@@ -23,7 +24,7 @@ export default function Portfolio({ content: c }: { content: SiteContent }) {
           <Image src="/images/profile/pogdog.png" alt="" width={42} height={42} />
           Pogdog
         </a>
-        <Menu work={!!featured} about={about} />
+        <Menu work={!!featured} services={!!c.services.length} about={about} />
         <Coffee />
       </header>
       {s.announcement && <p className="announcement">{s.announcement}</p>}
@@ -84,40 +85,11 @@ export default function Portfolio({ content: c }: { content: SiteContent }) {
         {featured && (
           <section id="work" className="block-section">
             <h2>Selected work</h2>
-            {(s.reel || !featured.caseStudy.intro || projects.length === 2) && (
-              <div className="gallery">
-                <Project project={featured} />
-                {projects.length === 2 && <Project project={more[0]} />}
-              </div>
-            )}
-            {!s.reel && featured.caseStudy.intro && projects.length !== 2 && (
-              <Project project={featured} lead />
-            )}
-            {more.length > 1 && <Gallery projects={more} />}
+            <Project project={featured} lead />
+            {more.length > 0 && <Gallery projects={more} />}
           </section>
         )}
-        {about && (
-          <section className="split block-section" id="about">
-            <div>
-              <h2>About me</h2>
-              <p>{s.about}</p>
-              {c.skills.length > 0 && (
-                <details>
-                  <summary>Tools and skills</summary>
-                  <p>{c.skills.map((skill) => skill.title).join(" · ")}</p>
-                </details>
-              )}
-            </div>
-            <div>
-              {c.services.map((service) => (
-                <details key={service.id}>
-                  <summary>{service.title}</summary>
-                  <p>{service.copy}</p>
-                </details>
-              ))}
-            </div>
-          </section>
-        )}
+        <Expertise content={c} />
         {c.reviews.length > 0 && (
           <section className="block-section">
             <h2>Client feedback</h2>

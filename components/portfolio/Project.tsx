@@ -1,3 +1,4 @@
+import { Artwork } from "./Artwork";
 import Link from "next/link";
 import Image from "next/image";
 import type { PortfolioProject } from "@/lib/content";
@@ -48,7 +49,11 @@ export function Media({
 export function Project({ project: p, lead = false }: { project: PortfolioProject; lead?: boolean }) {
   return (
     <article className={lead ? "lead-project" : ""}>
-      {!lead && <Media project={p} />}
+      {lead && p.image === "/images/projects/west-indies-roblox.png" && !p.videoUrl ? (
+        <Artwork />
+      ) : (
+        <Media project={p} />
+      )}
       <div>
         <small>
           {p.category}
@@ -56,12 +61,14 @@ export function Project({ project: p, lead = false }: { project: PortfolioProjec
         </small>
         <h3>{p.title}</h3>
         {p.role && <p>{p.role}</p>}
-      </div>
-      <div>
         <p>{p.description}</p>
         {p.result && p.result !== p.description && <p className="result">{p.result}</p>}
         <div className="links">
-          {p.caseStudy.intro && <Link href={"/work/" + p.slug}>Read case study ↗</Link>}
+          {p.caseStudy.intro && (
+            <Link className={lead ? "primary" : undefined} href={"/work/" + p.slug}>
+              Read case study ↗
+            </Link>
+          )}
           {p.caseStudy.gameUrl && (
             <a href={p.caseStudy.gameUrl} target="_blank" rel="noreferrer">
               Play on Roblox ↗

@@ -2,7 +2,7 @@
 import { useRef, useState } from "react";
 import type { PortfolioProject } from "@/lib/content";
 import { Project } from "./Project";
-export function Menu({ work, about }: { work: boolean; about: boolean }) {
+export function Menu({ work, about, services }: { work: boolean; services: boolean; about: boolean }) {
   const [open, set] = useState(false);
   return (
     <nav
@@ -15,6 +15,7 @@ export function Menu({ work, about }: { work: boolean; about: boolean }) {
       </button>
       <div className={open ? "opened" : ""} onClick={() => set(false)}>
         {work && <a href="#work">Work</a>}
+        {services && <a href="#services">Services</a>}
         {about && <a href="#about">About</a>}
         <a href="#contact">Contact</a>
       </div>

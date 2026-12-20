@@ -247,10 +247,7 @@ button:disabled {
   margin: 10px 0;
 }
 .lead-project {
-  align-items: start;
-}
-.lead-project div > p:first-child {
-  margin-top: 0;
+  align-items: center;
 }
 .portfolio .result {
   color: var(--paper);
@@ -330,7 +327,7 @@ details[open] summary::after {
 .portfolio :is(input, textarea) {
   width: 100%;
   border: 1px solid var(--line-strong);
-  background: #181a20;
+  background: #0e1110;
   padding: 17px 18px;
   border-radius: 8px;
   margin-top: 9px;
@@ -462,20 +459,20 @@ details[open] summary::after {
   }
 }
 
-/* The homepage pairs the game cover with the colours of the car. */
-.home {
-  --signal: #65d7ff;
-  --muted: #bec6d3;
-}
-body:has(.home) {
-  background: radial-gradient(ellipse 60% 720px at 85% 370px, #142c49, transparent), #0c1019;
+body:has(.portfolio) {
+  --ink: #070909;
+  --paper: #e7ebe3;
+  --signal: #55a8ff;
+  --muted: #a2aaa1;
+  --line: rgba(224, 233, 223, 0.15);
+  --line-strong: rgba(224, 233, 223, 0.29);
 }
 .portfolio .coffee-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  background: #ffda55;
+  background: #ffbd58;
   color: #211506;
   border-radius: 12px;
   box-shadow: 0 4px 0 #bd781d;
@@ -553,7 +550,7 @@ body:has(.home) {
   width: 0.39em;
   right: -0.26em;
   top: -0.12em;
-  color: #ffda55;
+  color: #9fd4ff;
   transform: skewX(8deg);
 }
 .showcase h2 {
@@ -579,12 +576,12 @@ body:has(.home) {
 }
 .showcase figure:has(.cover) {
   transform: rotate(2.5deg);
-  background: #f6f5eb;
+  background: var(--paper);
   color: #101727;
   padding: clamp(9px, 1vw, 16px);
   border-radius: 6px;
   box-shadow:
-    10px 12px 0 #388edc,
+    10px 12px 0 var(--signal),
     0 24px 64px #0006;
   transition: transform 0.35s;
 }
@@ -655,7 +652,7 @@ body:has(.home) {
     font-size: 14px;
   }
 }
-@media (max-width: 680px) {
+@media (max-width: 850px) {
   .home header {
     gap: 12px;
     min-height: 86px;
@@ -687,7 +684,7 @@ body:has(.home) {
     display: grid;
     position: absolute;
     inset: 100% 0 auto;
-    background: #1d2635;
+    background: #131716;
     border-radius: 12px;
     padding: 22px;
     gap: 22px;
@@ -747,5 +744,216 @@ body:has(.home) {
   }
   .home .primary {
     padding: 14px 15px;
+  }
+}
+
+.artwork img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.artwork > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+.artwork button {
+  border-radius: 12px;
+  opacity: 0.65;
+  transition: opacity 0.2s;
+}
+.artwork button:is(:hover, [aria-pressed="true"]) {
+  opacity: 1;
+}
+.artwork button[aria-pressed="true"] {
+  outline: 2px solid var(--signal);
+  outline-offset: 4px;
+}
+.lead-project > div:only-child {
+  grid-column: 1/-1;
+}
+.home .lead-project .primary {
+  color: var(--ink);
+  text-decoration: none;
+}
+.home .lead-project .primary:hover {
+  color: var(--ink);
+}
+.home .lead-project .result {
+  border-left: 3px solid var(--signal);
+  padding-left: 18px;
+  margin-top: 26px;
+}
+.home .lead-project h3 + p {
+  color: var(--signal);
+}
+.home .services {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 54px 5%;
+}
+.services article {
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.services svg,
+.tools span {
+  color: var(--signal);
+}
+.services h3 {
+  font-size: clamp(23px, 2vw, 30px);
+  margin: 26px 0 14px;
+  letter-spacing: -0.035em;
+}
+.services p {
+  margin: 0;
+}
+.home #about h3 {
+  margin: 0 0 28px;
+}
+.tools li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  font-weight: 650;
+  border-top: 1px solid var(--line);
+  padding: 15px 0;
+  font-size: clamp(16px, 1.35vw, 19px);
+}
+.tools span {
+  font-size: 14px;
+  text-align: right;
+}
+.home #about > div:first-child p {
+  font-size: clamp(18px, 1.6vw, 24px);
+  margin-bottom: 32px;
+}
+.home .questions summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  line-height: 1.4;
+}
+.questions details p {
+  margin: 0 0 28px;
+}
+@media (min-width: 901px) {
+  .home #about > div:first-child,
+  .questions h2 {
+    position: sticky;
+    top: 64px;
+  }
+}
+@media (max-width: 900px) {
+  .home .services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .home .services {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .services article {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 10px 16px;
+  }
+  .services article h3 {
+    margin: 0;
+    align-self: center;
+  }
+  .services svg {
+    width: 28px;
+  }
+  .services p {
+    grid-column: 2;
+  }
+  .artwork > div {
+    gap: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      translate: 0 20px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+  @keyframes unfold {
+    from {
+      opacity: 0;
+      translate: 0 28px;
+      rotate: -5deg;
+      scale: 0.95;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+      rotate: 0deg;
+      scale: 1;
+    }
+  }
+  @keyframes ink {
+    from {
+      stroke-dasharray: 34;
+      stroke-dashoffset: 34;
+    }
+    to {
+      stroke-dasharray: 34;
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes dissolve {
+    from {
+      opacity: 0.4;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  .home header,
+  .showcase .availability,
+  .showcase h1 span,
+  .showcase h1 em,
+  .showcase h2,
+  .showcase h2 + p,
+  .showcase .actions {
+    animation: arrive 0.58s cubic-bezier(0.18, 0.78, 0.18, 1) backwards;
+  }
+  .showcase .availability {
+    animation-delay: 0.06s;
+  }
+  .showcase h1 span {
+    animation-delay: 0.11s;
+  }
+  .showcase h1 em {
+    animation-delay: 0.18s;
+  }
+  .showcase h2 {
+    animation-delay: 0.26s;
+  }
+  .showcase h2 + p {
+    animation-delay: 0.32s;
+  }
+  .showcase .actions {
+    animation-delay: 0.38s;
+  }
+  .showcase figure,
+  .showcase .portrait {
+    animation: unfold 0.78s 0.14s cubic-bezier(0.17, 0.8, 0.18, 1) backwards;
+  }
+  .showcase h1 path {
+    animation: ink 0.32s 0.56s ease-out backwards;
+  }
+  .artwork > img {
+    animation: dissolve 0.25s ease-out;
   }
 }
