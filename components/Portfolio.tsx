@@ -17,20 +17,18 @@ export default function Portfolio({ content: c }: { content: SiteContent }) {
     metrics.push({ id: "west-load", label: "Concurrent players on West Indies", value: "500", note: "" });
   const about = Boolean(s.about || c.services.length || c.skills.length);
   return (
-    <div className="portfolio" id="top">
+    <div className="portfolio home" id="top">
       <header>
         <a className="identity" href="#top">
           <Image src="/images/profile/pogdog.png" alt="" width={42} height={42} />
           Pogdog
         </a>
         <Menu work={!!featured} about={about} />
-        <a className="nav-contact" href="#contact">
-          Let’s talk ↗
-        </a>
+        <Coffee />
       </header>
       {s.announcement && <p className="announcement">{s.announcement}</p>}
       <main>
-        <section className="intro">
+        <section className="intro showcase">
           <div>
             <p className="availability">
               {s.availability === "Available for select production work"
@@ -38,7 +36,19 @@ export default function Portfolio({ content: c }: { content: SiteContent }) {
                 : s.availability}
             </p>
             <h1>
-              Hey, I’m <em>Pogdog.</em>
+              <span>Hey, I’m</span>{" "}
+              <em>
+                Pogdog.
+                <svg viewBox="0 0 60 60" aria-hidden="true">
+                  <path
+                    d="M8 31 15 4M23 39 47 16M30 53 57 50"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="7"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </em>
             </h1>
             <h2>Roblox developer & Luau scripter</h2>
             <p>{s.intro}</p>

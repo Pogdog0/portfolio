@@ -51,11 +51,26 @@ export function Coffee() {
   return (
     <>
       <button
+        className="coffee-button"
+        aria-haspopup="dialog"
         onClick={() => {
           set(true);
           ref.current?.showModal();
         }}
       >
+        <svg
+          viewBox="0 0 28 28"
+          width="24"
+          height="24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinejoin="round"
+          strokeLinecap="round"
+          aria-hidden="true"
+        >
+          <path d="M4 10h16v5a8 8 0 0 1-16 0zM20 11h2a3.5 3.5 0 0 1 0 7h-2M3 25h19M8 6c2-2-2-2 0-5M14 6c2-2-2-2 0-5" />
+        </svg>
         Buy me a coffee
       </button>
       <dialog
