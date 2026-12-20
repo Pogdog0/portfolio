@@ -8,10 +8,10 @@ import { getSiteContent } from "@/lib/content-store";
 export const dynamic = "force-dynamic";
 
 const socialImage = {
-  url: "/images/social/pogdog-card-v2.png",
+  url: "/images/social/pogdog-dark-v3.png",
   width: 1200,
-  height: 675,
-  alt: "Pogdog - Roblox gameplay systems engineer",
+  height: 630,
+  alt: "Pogdog — Roblox Developer, with a blue illustrated brick",
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {

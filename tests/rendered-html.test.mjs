@@ -102,12 +102,16 @@ test("server-renders the portfolio homepage", async () => {
   assert.equal(socialImages.length, 1);
   const socialImage = socialImages[0]?.[1];
   assert.ok(socialImage);
-  assert.match(socialImage, /\/images\/social\/pogdog-card-v2\.png$/);
+  assert.match(socialImage, /\/images\/social\/pogdog-dark-v3\.png$/);
+  assert.match(html, /<meta property="og:image:height" content="630"/);
+  assert.ok(html.includes(`<meta name="twitter:image" content="${socialImage}"`));
   const imageMetadataUrl = new URL(socialImage.replaceAll("&amp;", "&"));
   const imageResponse = await fetch(new URL(`${imageMetadataUrl.pathname}${imageMetadataUrl.search}`, baseUrl));
   assert.equal(imageResponse.status, 200);
   assert.equal(imageResponse.headers.get("content-type"), "image/png");
-  assert.deepEqual(Buffer.from(await imageResponse.arrayBuffer()).subarray(0, 8), Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
+  const png = Buffer.from(await imageResponse.arrayBuffer());
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
+  assert.deepEqual(png.subarray(0, 8), Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
 });
 
 test("server-renders protected-area surfaces and the case study route", async () => {
@@ -128,7 +132,7 @@ test("server-renders protected-area surfaces and the case study route", async ()
   assert.equal(projectSocialImages.length, 1);
   const projectSocialImage = projectSocialImages[0]?.[1];
   assert.ok(projectSocialImage);
-  assert.match(projectSocialImage, /\/images\/social\/pogdog-card-v2\.png$/);
+  assert.match(projectSocialImage, /\/images\/social\/pogdog-dark-v3\.png$/);
   const projectImageMetadataUrl = new URL(projectSocialImage.replaceAll("&amp;", "&"));
   const projectImageResponse = await fetch(new URL(`${projectImageMetadataUrl.pathname}${projectImageMetadataUrl.search}`, baseUrl));
   assert.equal(projectImageResponse.status, 200);
