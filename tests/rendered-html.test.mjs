@@ -93,7 +93,8 @@ test("server-renders the portfolio homepage", async () => {
   assert.match(html, /Roblox/i);
   assert.equal(html.split('aria-haspopup="dialog"').length - 1, 2);
   assert.equal(html.match(/<a [^>]*href="https:\/\/buymeacoffee\.com\/pogdog"[^>]*target="_blank"[^>]*rel="noopener noreferrer"/g)?.length, 2);
-  assert.doesNotMatch(html, /<iframe/i, "Load the widget only when a visitor opens the dialog");
+  assert.doesNotMatch(html, /<iframe|buymeacoffee\.com\/widget/i, "Never embed the blocked payment widget");
+  assert.match(html, /pogdog-support\.png/);
   assert.match(html, /west-indies-roblox.png/);
   assert.doesNotMatch(html, /Initializing experience|Studio lead|Tower Defense|Client feedback/i);
   assert.match(html, /<meta name="twitter:card" content="summary_large_image"/);

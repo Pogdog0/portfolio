@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { useRef, useState } from "react";
 import type { PortfolioProject } from "@/lib/content";
 import { Project } from "./Project";
@@ -65,17 +66,8 @@ function Cup() {
 }
 const supportUrl = "https://buymeacoffee.com/pogdog";
 
-// Same iframe as the dashboard widget, without a second floating launcher.
-const widgetUrl =
-  "https://www.buymeacoffee.com/widget/page/Pogdog?description=Support%20me%20on%20Buy%20me%20a%20coffee!&color=%23FF813F";
-
 export function Coffee() {
   const ref = useRef<HTMLDialogElement>(null);
-  const [open, setOpen] = useState(false);
-  function openSupport() {
-    ref.current?.showModal();
-    setOpen(true);
-  }
   function dismiss() {
     const dialog = ref.current;
     if (!dialog?.open || dialog.dataset.closing) return;
@@ -98,14 +90,18 @@ export function Coffee() {
   }
   return (
     <>
-      <button type="button" className="coffee-button" aria-haspopup="dialog" onClick={openSupport}>
+      <button
+        type="button"
+        className="coffee-button"
+        aria-haspopup="dialog"
+        onClick={() => ref.current?.showModal()}
+      >
         <Cup />
         Buy me a coffee
       </button>
       <dialog
         ref={ref}
         className="support-dialog"
-        onClose={() => setOpen(false)}
         aria-label="Support Pogdog"
         onCancel={(e) => {
           e.preventDefault();
@@ -119,19 +115,34 @@ export function Coffee() {
           <button type="button" className="support-close" aria-label="Close support window" onClick={dismiss}>
             ×
           </button>
+          <div className="support-avatar">
+            <Image src="/images/profile/pogdog.png" width={80} height={80} alt="" />
+            <span>
+              <Cup />
+            </span>
+          </div>
           <h2>Support Pogdog</h2>
-          <a href={supportUrl} target="_blank" rel="noopener noreferrer">
-            Form blocked? Open Buy Me a Coffee ↗
+          <p>
+            Enjoy my Roblox work? A coffee helps me make time for the next project. Thanks for the support!
+          </p>
+          <a className="coffee-button" href={supportUrl} target="_blank" rel="noopener noreferrer">
+            Buy me a coffee <span aria-hidden="true">↗</span>
           </a>
+          <small>Opens buymeacoffee.com in a new tab</small>
+          <div className="support-qr">
+            <Image
+              unoptimized
+              src="/images/pogdog-support.png"
+              alt="QR code for buymeacoffee.com/pogdog"
+              width={132}
+              height={132}
+            />
+            <div>
+              <strong>Prefer your phone?</strong>
+              <p>Scan with your camera to open my support page.</p>
+            </div>
+          </div>
         </section>
-        {open && (
-          <iframe
-            title="Support Pogdog on Buy Me a Coffee"
-            src={widgetUrl}
-            allow="payment; publickey-credentials-get"
-            referrerPolicy="strict-origin-when-cross-origin"
-          />
-        )}
       </dialog>
     </>
   );
