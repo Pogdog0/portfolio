@@ -1,3 +1,4 @@
+import {Motion} from "@/components/portfolio/Motion";
 import { Expertise } from "./portfolio/Expertise";
 import Image from "next/image";
 import type { SiteContent } from "@/lib/content";
@@ -19,6 +20,7 @@ export default function Portfolio({ content: c }: { content: SiteContent }) {
   const about = Boolean(s.about || c.skills.length);
   return (
     <div className="portfolio home" id="top">
+      <Motion/>
       <header>
         <a className="identity" href="#top">
           <Image src="/images/profile/pogdog.png" alt="" width={42} height={42} />

@@ -1,3 +1,4 @@
+import {Motion} from "@/components/portfolio/Motion";
 import { Media } from "@/components/portfolio/Project";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -48,6 +49,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
   const study = project.caseStudy;
   return (
     <div className="portfolio study" id="top">
+      <Motion/>
       <header>
         <Link className="identity" href="/#work">
           ← Back to work

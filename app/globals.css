@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./admin.css";
+@import "./motion.css";
 @font-face {
   font-family: Manrope;
   src: url("/fonts/manrope.woff2") format("woff2");
@@ -586,7 +587,7 @@ body:has(.portfolio) {
   transition: transform 0.35s;
 }
 .showcase figure:has(.cover):hover {
-  transform: rotate(0) translateY(-5px);
+  transform: perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-5px);
 }
 .showcase .cover {
   aspect-ratio: 1.56;
