@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { getSiteContent, listEnquiries, saveSiteContent } from "@/lib/content-store";
-import type { PortfolioProject, SiteContent } from "@/lib/content";
+import { defaultContent, type PortfolioProject, type SiteContent } from "@/lib/content";
 
 export const dynamic = "force-dynamic";
 
@@ -81,6 +81,7 @@ function normalizeContent(value: unknown): SiteContent {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail)) throw new Error("The contact email is invalid.");
   return {
     projects,
+    reviews: normalizeRows(input.reviews ?? [], 20, [["name",100],["project",120],["quote",800]]) as SiteContent["reviews"],
     metrics: normalizeRows(input.metrics, 12, [["value", 30], ["label", 120], ["note", 240]]) as SiteContent["metrics"],
     services: normalizeRows(input.services, 20, [["title", 120], ["copy", 500]]) as SiteContent["services"],
     skills: normalizeRows(input.skills, 30, [["title", 120], ["type", 100]]) as SiteContent["skills"],
@@ -102,6 +103,12 @@ function normalizeContent(value: unknown): SiteContent {
       body: text(principle.body, 500),
     },
     settings: {
+      intro: text(settings.intro ?? defaultContent.settings.intro, 400),
+      about: text(settings.about ?? defaultContent.settings.about, 1200, false),
+      discord: text(settings.discord ?? "",100,false),
+      github: safeUrl(settings.github ?? ""),
+      roblox: safeUrl(settings.roblox ?? ""),
+      reel: safeUrl(settings.reel ?? ""),
       availability: text(settings.availability, 160),
       announcement: text(settings.announcement, 300, false),
       contactEmail,

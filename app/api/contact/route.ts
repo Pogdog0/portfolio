@@ -62,14 +62,14 @@ export async function POST(request: Request) {
   const description = readText(payload, "description", 5000);
   const validEmail = email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
-  if (!name || name.length < 2 || !validEmail || !description || description.length < 10 || (projectType && !projectTypes.has(projectType))) {
-    return NextResponse.json({ error: "Check your name, email, project type, and message, then try again." }, { status: 400 });
+  if (!name || name.length < 2 || (email ? !validEmail : !discord) || !description || description.length < 10 || (projectType && !projectTypes.has(projectType))) {
+    return NextResponse.json({ error: "Check your name, email or Discord username, project type, and message, then try again." }, { status: 400 });
   }
   if (!acceptsSubmission(request)) return NextResponse.json({ error: "Too many enquiries were sent from this connection. Please try again later." }, { status: 429, headers: { "Retry-After": "900" } });
 
   let enquiry;
   try {
-    enquiry = await createEnquiry({ name, email, discord, projectType, description });
+    enquiry = await createEnquiry({ name, email: email || "", discord, projectType, description });
   } catch (error) {
     console.error("Unable to store contact enquiry", error);
     return NextResponse.json({ error: "Your message could not be saved. Please email poggerscape3@gmail.com directly." }, { status: 503 });
@@ -86,7 +86,7 @@ export async function POST(request: Request) {
     "New portfolio enquiry",
     "",
     `Name: ${name}`,
-    `Email: ${email}`,
+    `Email: ${email || "Not provided"}`,
     `Discord: ${discord || "Not provided"}`,
     `Project type: ${projectType || "Not specified"}`,
     "",
@@ -104,7 +104,7 @@ export async function POST(request: Request) {
       body: JSON.stringify({
         from,
         to: [recipient],
-        reply_to: email,
+        reply_to: email || undefined,
         subject: `Portfolio enquiry: ${projectType || "general"}`,
         text,
       }),

@@ -179,6 +179,7 @@ function hydratedContent(data: unknown): SiteContent {
         const caseStudy = project.caseStudy as Partial<CaseStudyContent> | undefined;
         return {
           ...project,
+          image: project.image === "/images/projects/west-indies.webp" ? "/images/projects/west-indies-roblox.png" : project.image,
           caseStudy: {
             gameUrl: caseStudy?.gameUrl ?? "",
             intro: caseStudy?.intro ?? "",

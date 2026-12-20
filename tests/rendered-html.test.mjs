@@ -91,6 +91,8 @@ test("server-renders the portfolio homepage", async () => {
   const html = await response.text();
   assert.match(html, /Pogdog/i);
   assert.match(html, /Roblox/i);
+  assert.match(html, /west-indies-roblox.png/);
+  assert.doesNotMatch(html, /Initializing experience|Studio lead|Tower Defense|Client feedback/i);
   assert.match(html, /<meta name="twitter:card" content="summary_large_image"/);
   const socialImages = [...html.matchAll(/<meta property="og:image" content="([^"]+)"/g)];
   assert.equal(socialImages.length, 1);
@@ -154,7 +156,8 @@ test("admin authentication, content publishing, enquiries, and media work end to
   const announcement = "Automated dashboard QA is live";
   const updatedContent = {
     ...initial.content,
-    settings: { ...initial.content.settings, announcement },
+    settings: { ...initial.content.settings, announcement, intro:"Custom introduction", discord:"test_handle" },
+    reviews: [{id:"test",name:"QA studio",project:"QA project",quote:"Test feedback"}],
     projects: initial.content.projects.map((project) => project.slug === "featured-project" ? { ...project, status: "Draft" } : project),
   };
   const save = await fetch(new URL("/api/admin/content", baseUrl), {
@@ -166,6 +169,14 @@ test("admin authentication, content publishing, enquiries, and media work end to
   const publishedHtml = await (await render()).text();
   assert.match(publishedHtml, new RegExp(announcement));
   assert.doesNotMatch(publishedHtml, /West Indies/);
+  assert.match(publishedHtml, /Custom introduction/);
+  assert.match(publishedHtml, /Test feedback/);
+  assert.match(publishedHtml, /test_handle/);
+  const discordOnly = await fetch(new URL("/api/contact", baseUrl), {
+    method:"POST", headers:{"content-type":"application/json"},
+    body:JSON.stringify({name:"Discord QA",discord:"qa_only",description:"A Discord-only project enquiry."})
+  });
+  assert.equal(discordOnly.status,201);
   assert.equal((await render("/work/featured-project")).status, 404);
 
   const contact = await fetch(new URL("/api/contact", baseUrl), {

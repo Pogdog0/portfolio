@@ -39,6 +39,7 @@ export type WorkflowStep = { id: string; title: string; copy: string };
 export type MediaAsset = { id: string; url: string; name: string; size: number; createdAt: string };
 
 export type SiteContent = {
+  reviews: { id: string; name: string; project: string; quote: string }[];
   projects: PortfolioProject[];
   metrics: Metric[];
   services: Service[];
@@ -47,6 +48,7 @@ export type SiteContent = {
   media: MediaAsset[];
   principle: { headline: string; accent: string; body: string };
   settings: {
+    intro: string; about: string; discord: string; roblox: string; github: string; reel: string;
     availability: string;
     announcement: string;
     contactEmail: string;
@@ -93,7 +95,7 @@ const project = (
   result: "",
   accent: "#55a8ff",
   videoUrl: "",
-  status: "Published",
+  status: "Draft",
   featured: false,
   order,
   updatedAt: "2026-10-08T00:00:00.000Z",
@@ -112,6 +114,7 @@ const project = (
 });
 
 export const defaultContent: SiteContent = {
+  reviews: [],
   projects: [
     project("tower-defense", "Tower Defense", "tower-defense", "Gameplay Systems", "/images/projects/tower-defense.webp", 0, {
       eyebrow: "Gameplay systems / 01",
@@ -147,32 +150,30 @@ export const defaultContent: SiteContent = {
       result: "A clear collection loop with feedback and persistence.",
       accent: "#b09af5",
     }),
-    project("featured-project", "West Indies", "featured-project", "Production Work", "/images/projects/west-indies.webp", 5, {
+    project("featured-project", "West Indies", "featured-project", "Production Work", "/images/projects/west-indies-roblox.png", 5, {
       eyebrow: "Live production work / 06",
-      description: "DataStore recovery under live load: throttling, data loss, and persistence fixes.",
+      description: "Players were losing progress. My team and I spent a week investigating failed saves and DataStore throttling.",
       tags: ["DataStores", "Throttling", "Recovery"],
       role: "Gameplay Systems Developer",
       period: "1-week recovery sprint",
-      result: "Stable saving for large player data at 500 CCU every day.",
+      result: "The team stabilized player saves at 500 concurrent players.",
       accent: "#70d6ff",
-      featured: true,
+      featured: true, status:"Published",
       caseStudy: {
-        gameUrl: "",
+        gameUrl: "https://www.roblox.com/games/81487107838434/",
         intro: "West Indies was losing player data and hitting heavy DataStore throttling under live conditions.",
         problem: "The game had frequent throttling and data loss problems. Large player-data payloads were not reliably completing their save path.",
         investigation: "My team and I traced the write flow, retry behavior, payload pressure, and failure cases across live sessions.",
         solution: "We applied targeted persistence and recovery fixes, tightening the save path without rewriting the whole game.",
-        result: "In one week, the game reached stable saving for enormous amounts of data with 500 CCU players every day.",
+        result: "After a week of work, saves were stable with 500 concurrent players.",
         scope: "DataStores / Recovery / Live stability",
-        lead: "Reliable persistence is a gameplay feature.",
+        lead: "",
       },
     }),
   ],
   metrics: [
     { id: "years", value: "5+", label: "Years on Roblox Studio", note: "Building and maintaining Roblox systems" },
     { id: "earned", value: "700K+", label: "Robux earned", note: "Across Roblox development work" },
-    { id: "commission", value: "300K", label: "Largest commission", note: "Single project payment" },
-    { id: "codebases", value: "∞", label: "Messy codebases welcome", note: "Root cause over rewrite" },
   ],
   services: [
     { id: "production-fixes", title: "Production bug fixing", copy: "Race conditions, state problems, UI conflicts, and failures in live games." },
@@ -206,7 +207,7 @@ export const defaultContent: SiteContent = {
     { id: "media-tycoon", url: "/images/projects/tycoon.webp", name: "Tycoon", size: 0, createdAt: "2026-10-08T00:00:00.000Z" },
     { id: "media-car-kits", url: "/images/projects/car-kits.webp", name: "Car Kits", size: 0, createdAt: "2026-10-08T00:00:00.000Z" },
     { id: "media-coin-collection", url: "/images/projects/coin-collection.webp", name: "Coin Collection", size: 0, createdAt: "2026-10-08T00:00:00.000Z" },
-    { id: "media-west-indies", url: "/images/projects/west-indies.webp", name: "West Indies", size: 0, createdAt: "2026-10-08T00:00:00.000Z" },
+    { id: "media-west-indies", url: "/images/projects/west-indies-roblox.png", name: "West Indies", size: 0, createdAt: "2026-10-08T00:00:00.000Z" },
   ],
   principle: {
     headline: "Fix the real problem.",
@@ -214,7 +215,10 @@ export const defaultContent: SiteContent = {
     body: "I enter existing projects, find the root cause, and ship the smallest fix that holds.",
   },
   settings: {
-    availability: "Available for select production work",
+    intro: "I build gameplay systems and tune vehicles in Luau. I also help Roblox teams track down bugs in games that are already live.",
+    about: "I work on both new features and existing Roblox projects. If something breaks, I start by reproducing it and tracing what happens on the client and the server. Then I test the fix against the original problem.",
+    discord:"", roblox:"", github:"", reel:"",
+    availability: "Available for commissions",
     announcement: "",
     contactEmail: "poggerscape3@gmail.com",
     location: "IST / UTC+05:30 · Remote",

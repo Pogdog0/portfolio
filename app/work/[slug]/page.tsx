@@ -1,3 +1,4 @@
+import { Media } from "@/components/portfolio/Project";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -14,7 +15,9 @@ const socialImage = {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const project = (await getSiteContent()).projects.find((item) => item.slug === slug && item.status === "Published" && item.caseStudy.intro);
+  const project = (await getSiteContent()).projects.find(
+    (item) => item.slug === slug && item.status === "Published" && item.caseStudy.intro,
+  );
   if (!project) return { title: "Case study not found - Pogdog" };
   const title = `${project.title} - Roblox case study | Pogdog`;
   const description = project.caseStudy.intro || project.description;
@@ -38,8 +41,65 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const project = (await getSiteContent()).projects.find((item) => item.slug === slug && item.status === "Published" && item.caseStudy.intro);
+  const project = (await getSiteContent()).projects.find(
+    (item) => item.slug === slug && item.status === "Published" && item.caseStudy.intro,
+  );
   if (!project) notFound();
   const study = project.caseStudy;
-  return <main className="case-page"><header className="case-nav"><Link className="brand" href="/"><span className="brand-mark">P</span><span>Pogdog / <em>ROBLOX SYSTEMS</em></span></Link><Link className="case-back" href="/">Back to selected work</Link></header><section className="case-hero"><div><span className="kicker">{project.eyebrow}</span><h1>{project.title}</h1><p>{study.intro}</p>{study.gameUrl && <a className="case-game-link" href={study.gameUrl} target="_blank" rel="noreferrer">Open original game on Roblox <span aria-hidden="true">↗</span></a>}</div><div className="case-hero-image" style={{ backgroundImage: `linear-gradient(140deg, rgba(7,9,9,.12), rgba(7,9,9,.78)), url(${project.image})` }}><span>{project.title.toUpperCase()} / CASE STUDY</span><b>01</b></div></section><section className="case-details"><div className="case-detail-meta"><div><span>Role</span><strong>{project.role || "Developer"}</strong></div><div><span>Period</span><strong>{project.period || "Project engagement"}</strong></div><div><span>Scope</span><strong>{study.scope || project.tags.join(" / ")}</strong></div></div><div className="case-story"><p className="case-lead">{study.lead || project.result}</p><div className="case-block"><span>01 / Problem</span><h2>What was happening</h2><p>{study.problem}</p></div><div className="case-block"><span>02 / Investigation</span><h2>How we approached it</h2><p>{study.investigation}</p></div><div className="case-block"><span>03 / Solution</span><h2>What changed</h2><p>{study.solution}</p></div><div className="case-block case-result"><span>04 / Result</span><h2>What improved</h2><p>{study.result || project.result}</p></div></div></section><footer className="case-footer"><span>Project outcomes reflect the work of the team.</span><a href="#top">Pogdog / ROBLOX SYSTEMS</a></footer></main>;
+  return (
+    <div className="portfolio study" id="top">
+      <header>
+        <Link className="identity" href="/#work">
+          ← Back to work
+        </Link>
+        <Link className="nav-contact" href="/#contact">
+          Let’s talk ↗
+        </Link>
+      </header>
+      <main>
+        <section className="intro">
+          <div>
+            <small>{project.category}</small>
+            <h1>{project.title}</h1>
+            <p>{study.intro}</p>
+            {study.gameUrl && (
+              <a className="inline" href={study.gameUrl}>
+                Play on Roblox ↗
+              </a>
+            )}
+          </div>
+          <Media project={{ ...project, caseStudy: { ...study, intro: "" } }} priority />
+        </section>
+        <section className="block-section split">
+          <div>
+            {[project.role, project.period, study.scope].map(
+              (v, i) =>
+                v && (
+                  <p key={i}>
+                    <b>{["Role", "Duration", "Scope"][i]}</b>
+                    <br />
+                    {v}
+                  </p>
+                ),
+            )}
+          </div>
+          <div>
+            {study.lead && <p>{study.lead}</p>}
+            {[study.problem, study.investigation, study.solution, study.result || project.result].map(
+              (v, i) =>
+                v && (
+                  <section key={i}>
+                    <h3>{["What was happening", "How we investigated", "What changed", "Results"][i]}</h3>
+                    <p>{v}</p>
+                  </section>
+                ),
+            )}
+          </div>
+        </section>
+      </main>
+      <footer>
+        Results reflect the team’s work.<Link href="/#contact">Discuss a project ↗</Link>
+      </footer>
+    </div>
+  );
 }
