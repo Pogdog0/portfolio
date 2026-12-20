@@ -1,5 +1,4 @@
 "use client";
-import Image from "next/image";
 import { useRef, useState } from "react";
 import type { PortfolioProject } from "@/lib/content";
 import { Project } from "./Project";
@@ -66,25 +65,16 @@ function Cup() {
 }
 const supportUrl = "https://buymeacoffee.com/pogdog";
 
+// Same iframe as the dashboard widget, without a second floating launcher.
+const widgetUrl =
+  "https://www.buymeacoffee.com/widget/page/Pogdog?description=Support%20me%20on%20Buy%20me%20a%20coffee!&color=%23FF813F";
+
 export function Coffee() {
   const ref = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
   function openSupport() {
-    const width = Math.min(480, window.screen.availWidth);
-    const height = Math.min(760, window.screen.availHeight - 80);
-    const left = Math.round(window.screenX + (window.outerWidth - width) / 2);
-    const top = Math.round(window.screenY + (window.outerHeight - height) / 2);
-    // Open synchronously during the click. Detach the opener before loading the external page.
-    const popup = window.open(
-      "about:blank",
-      "_blank",
-      `popup=yes,width=${width},height=${height},left=${left},top=${top},resizable=yes,scrollbars=yes`,
-    );
-    if (!popup || popup.closed) {
-      ref.current?.showModal();
-      return;
-    }
-    popup.opener = null;
-    popup.location.replace(supportUrl);
+    ref.current?.showModal();
+    setOpen(true);
   }
   function dismiss() {
     const dialog = ref.current;
@@ -108,18 +98,14 @@ export function Coffee() {
   }
   return (
     <>
-      <button
-        type="button"
-        className="coffee-button"
-        aria-label="Buy me a coffee (opens a support window)"
-        onClick={openSupport}
-      >
+      <button type="button" className="coffee-button" aria-haspopup="dialog" onClick={openSupport}>
         <Cup />
         Buy me a coffee
       </button>
       <dialog
         ref={ref}
         className="support-dialog"
+        onClose={() => setOpen(false)}
         aria-label="Support Pogdog"
         onCancel={(e) => {
           e.preventDefault();
@@ -133,15 +119,19 @@ export function Coffee() {
           <button type="button" className="support-close" aria-label="Close support window" onClick={dismiss}>
             ×
           </button>
-          <Image src="/images/profile/pogdog.png" width={86} height={86} alt="" />
           <h2>Support Pogdog</h2>
-          <p>Your browser blocked the support window. You can still open my Buy Me a Coffee page below.</p>
-          <a className="coffee-button" href={supportUrl} target="_blank" rel="noopener noreferrer">
-            <Cup />
-            Buy me a coffee <span aria-hidden="true">↗</span>
+          <a href={supportUrl} target="_blank" rel="noopener noreferrer">
+            Form blocked? Open Buy Me a Coffee ↗
           </a>
-          <small>Opens buymeacoffee.com in a new tab</small>
         </section>
+        {open && (
+          <iframe
+            title="Support Pogdog on Buy Me a Coffee"
+            src={widgetUrl}
+            allow="payment; publickey-credentials-get"
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
+        )}
       </dialog>
     </>
   );
