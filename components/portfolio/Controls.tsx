@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { useRef, useState } from "react";
 import type { PortfolioProject } from "@/lib/content";
 import { Project } from "./Project";
@@ -46,58 +47,88 @@ export function Gallery({ projects }: { projects: PortfolioProject[] }) {
     </>
   );
 }
+function Cup() {
+  return (
+    <svg
+      viewBox="0 0 28 28"
+      width="24"
+      height="24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinejoin="round"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <path d="M4 10h16v5a8 8 0 0 1-16 0zM20 11h2a3.5 3.5 0 0 1 0 7h-2M3 25h19M8 6c2-2-2-2 0-5M14 6c2-2-2-2 0-5" />
+    </svg>
+  );
+}
 export function Coffee() {
   const ref = useRef<HTMLDialogElement>(null);
-  const [open, set] = useState(false);
+  function dismiss() {
+    const dialog = ref.current;
+    if (!dialog?.open || dialog.dataset.closing) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      dialog.close();
+      return;
+    }
+    dialog.dataset.closing = "true";
+    const exit = dialog.animate(
+      [
+        { opacity: 1, translate: "0 0" },
+        { opacity: 0, translate: "0 10px" },
+      ],
+      { duration: 150, easing: "ease-in" },
+    );
+    exit.onfinish = exit.oncancel = () => {
+      delete dialog.dataset.closing;
+      dialog.close();
+    };
+  }
   return (
     <>
       <button
+        type="button"
         className="coffee-button"
         aria-haspopup="dialog"
-        onClick={() => {
-          set(true);
-          ref.current?.showModal();
-        }}
+        onClick={() => ref.current?.showModal()}
       >
-        <svg
-          viewBox="0 0 28 28"
-          width="24"
-          height="24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinejoin="round"
-          strokeLinecap="round"
-          aria-hidden="true"
-        >
-          <path d="M4 10h16v5a8 8 0 0 1-16 0zM20 11h2a3.5 3.5 0 0 1 0 7h-2M3 25h19M8 6c2-2-2-2 0-5M14 6c2-2-2-2 0-5" />
-        </svg>
+        <Cup />
         Buy me a coffee
       </button>
       <dialog
         ref={ref}
-        onClose={() => set(false)}
+        className="support-dialog"
         aria-label="Support Pogdog"
+        onCancel={(e) => {
+          e.preventDefault();
+          dismiss();
+        }}
         onClick={(e) => {
-          if (e.target === ref.current) ref.current.close();
+          if (e.target === e.currentTarget) dismiss();
         }}
       >
-        <div>
-          <a href="https://buymeacoffee.com/pogdog" target="_blank" rel="noreferrer">
-            Open Buy Me a Coffee ↗
-          </a>
-          <button aria-label="Close support window" onClick={() => ref.current?.close()}>
-            Close
+        <section>
+          <button type="button" className="support-close" aria-label="Close support window" onClick={dismiss}>
+            ×
           </button>
-        </div>
-        {open && (
-          <iframe
-            src="https://www.buymeacoffee.com/widget/page/pogdog?description=Support%20Pogdog%20with%20coffee&color=%23FFBD58"
-            title="Support Pogdog on Buy Me a Coffee"
-            allow="payment"
-            referrerPolicy="strict-origin-when-cross-origin"
-          />
-        )}
+          <Image src="/images/profile/pogdog.png" width={86} height={86} alt="" />
+          <h2>Support Pogdog</h2>
+          <p>
+            If my Roblox work helped you, you can buy me a coffee. Thanks for supporting what I build next!
+          </p>
+          <a
+            className="coffee-button"
+            href="https://buymeacoffee.com/pogdog"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Cup />
+            Buy me a coffee <span aria-hidden="true">↗</span>
+          </a>
+          <small>Opens buymeacoffee.com in a new tab</small>
+        </section>
       </dialog>
     </>
   );

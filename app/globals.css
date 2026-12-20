@@ -59,8 +59,7 @@ button:disabled {
     .caption,
     .numbers,
     .numbers li,
-    .filters,
-    dialog div
+    .filters
   ) {
   display: flex;
   align-items: center;
@@ -347,23 +346,65 @@ details[open] summary::after {
 .study footer a {
   margin-right: auto;
 }
-.portfolio dialog {
+html:has(.support-dialog[open]) {
+  overflow: hidden;
+}
+.portfolio .support-dialog {
   margin: auto;
-  width: min(440px, 92vw);
-  background: #1a1d24;
-  border-radius: 16px;
-  color: white;
+  width: min(420px, 92vw);
+  max-height: 90dvh;
+  background: radial-gradient(ellipse at 50% -18%, #43311e, transparent 58%), #101311;
+  border: 1px solid #ffbd5840;
+  box-shadow: 0 24px 88px #0009;
+  border-radius: 22px;
+  color: var(--paper);
+  text-align: center;
 }
-.portfolio dialog::backdrop {
+.support-dialog::backdrop {
   background: #000b;
+  backdrop-filter: blur(6px);
 }
-.portfolio dialog div {
-  justify-content: space-between;
-  padding: 16px;
+.support-dialog section {
+  position: relative;
+  padding: 40px clamp(20px, 5vw, 36px) 28px;
 }
-.portfolio iframe {
+.support-dialog .support-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  font: 28px/1 var(--sans);
+  border-radius: 50%;
+}
+.support-dialog .support-close:hover {
+  background: #ffffff10;
+}
+.support-dialog img {
+  border-radius: 50%;
+  margin: 0 auto 24px;
+  box-shadow: 0 0 0 4px #ffbd582b;
+}
+.portfolio .support-dialog h2 {
+  font-size: clamp(28px, 6vw, 36px);
+  margin-bottom: 12px;
+}
+.portfolio .support-dialog p {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.6;
+  margin: 0 auto 26px;
+}
+.portfolio .support-dialog a.coffee-button {
   width: 100%;
-  height: min(640px, 72dvh);
+  font-size: 16px;
+  padding: 14px 8px;
+}
+.support-dialog small {
+  display: block;
+  margin-top: 20px;
+  font-size: 13px;
+  font-weight: 500;
 }
 .study .split section + section {
   margin-top: 38px;
@@ -587,7 +628,7 @@ body:has(.portfolio) {
   transition: transform 0.35s;
 }
 .showcase figure:has(.cover):hover {
-  transform: perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-5px);
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-5px);
 }
 .showcase .cover {
   aspect-ratio: 1.56;
