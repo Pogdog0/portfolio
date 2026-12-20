@@ -91,6 +91,7 @@ test("server-renders the portfolio homepage", async () => {
   const html = await response.text();
   assert.match(html, /Pogdog/i);
   assert.match(html, /Roblox/i);
+  assert.equal(html.split("Buy me a coffee (opens a support window)").length - 1, 2);
   assert.equal(html.match(/<a [^>]*href="https:\/\/buymeacoffee\.com\/pogdog"[^>]*target="_blank"[^>]*rel="noopener noreferrer"/g)?.length, 2);
   assert.doesNotMatch(html, /buymeacoffee\.com\/widget|<iframe/i);
   assert.match(html, /west-indies-roblox.png/);

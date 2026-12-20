@@ -64,8 +64,28 @@ function Cup() {
     </svg>
   );
 }
+const supportUrl = "https://buymeacoffee.com/pogdog";
+
 export function Coffee() {
   const ref = useRef<HTMLDialogElement>(null);
+  function openSupport() {
+    const width = Math.min(480, window.screen.availWidth);
+    const height = Math.min(760, window.screen.availHeight - 80);
+    const left = Math.round(window.screenX + (window.outerWidth - width) / 2);
+    const top = Math.round(window.screenY + (window.outerHeight - height) / 2);
+    // Open synchronously during the click. Detach the opener before loading the external page.
+    const popup = window.open(
+      "about:blank",
+      "_blank",
+      `popup=yes,width=${width},height=${height},left=${left},top=${top},resizable=yes,scrollbars=yes`,
+    );
+    if (!popup || popup.closed) {
+      ref.current?.showModal();
+      return;
+    }
+    popup.opener = null;
+    popup.location.replace(supportUrl);
+  }
   function dismiss() {
     const dialog = ref.current;
     if (!dialog?.open || dialog.dataset.closing) return;
@@ -91,8 +111,8 @@ export function Coffee() {
       <button
         type="button"
         className="coffee-button"
-        aria-haspopup="dialog"
-        onClick={() => ref.current?.showModal()}
+        aria-label="Buy me a coffee (opens a support window)"
+        onClick={openSupport}
       >
         <Cup />
         Buy me a coffee
@@ -115,15 +135,8 @@ export function Coffee() {
           </button>
           <Image src="/images/profile/pogdog.png" width={86} height={86} alt="" />
           <h2>Support Pogdog</h2>
-          <p>
-            If my Roblox work helped you, you can buy me a coffee. Thanks for supporting what I build next!
-          </p>
-          <a
-            className="coffee-button"
-            href="https://buymeacoffee.com/pogdog"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <p>Your browser blocked the support window. You can still open my Buy Me a Coffee page below.</p>
+          <a className="coffee-button" href={supportUrl} target="_blank" rel="noopener noreferrer">
             <Cup />
             Buy me a coffee <span aria-hidden="true">↗</span>
           </a>
